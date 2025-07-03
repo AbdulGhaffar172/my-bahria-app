@@ -24,6 +24,7 @@ const AccordionItem = ({title, description, date}) => {
         width: '98%',
         borderWidth: 1,
         elevation: 2,
+        
       }}>
       <TouchableOpacity onPress={toggleAccordion}>
         <Card.Title title={title} style={{color: 'red'}} />
@@ -40,6 +41,8 @@ const AccordionItem = ({title, description, date}) => {
       {expanded && (
         <Card.Content>
         <RenderHTML
+        style={{marginTop: 10, marginBottom: 10}}
+        baseStyle={{fontSize: 14, color: '#000'}}
         contentWidth={contentWidth}
         source={{ html: description }}
       />

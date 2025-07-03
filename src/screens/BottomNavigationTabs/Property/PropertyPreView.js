@@ -98,7 +98,9 @@ function PropertyPreView(props) {
             marginRight: 5,
             fontWeight: 'bold',
             fontSize: 16,
+            width: '80%',
           }}>
+ 
           {title}
         </Text>
         <TouchableOpacity
