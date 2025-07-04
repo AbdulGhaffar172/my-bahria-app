@@ -295,6 +295,7 @@ function Buy_Sells(props) {
    <TextInput
         style={style.searchInput}
         placeholder="Search by title"
+       placeholderTextColor={'#999'}
         value={searchText}
         onChangeText={handleSearch}
       />
@@ -738,6 +739,7 @@ const style = StyleSheet.create({
     paddingHorizontal: 20,
     marginBottom: 10,
     backgroundColor: '#fff',
+    color: '#000',
   },
   buttonContainer: {
    flexDirection:'row',

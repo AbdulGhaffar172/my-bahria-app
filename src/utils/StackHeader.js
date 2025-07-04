@@ -106,7 +106,7 @@ function StackHeader(props) {
       .finally(() => {
         setLoading(false);
       });
- console.log('Calling:', trimmedNumber);
+//  console.log('Calling:', trimmedNumber);
     // console.log('DATA', DATA);
   };
   const NoticeBoardAPI = () => {
