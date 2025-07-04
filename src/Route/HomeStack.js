@@ -247,7 +247,7 @@ function HomeStack(props) {
                   justifyContent: 'center',
                   alignItemsL: 'center',
                 }}>
-                <FontAwesome5 name="search" size={20} color="#fff" />
+                {/* <FontAwesome5 name="search" size={20} color="#fff" /> */}
               </TouchableOpacity>
               {/* <TouchableOpacity
               onPress={() => props.navigation.navigate('MainWindow')}

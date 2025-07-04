@@ -106,7 +106,7 @@ function StackHeader(props) {
       .finally(() => {
         setLoading(false);
       });
-
+ console.log('Calling:', trimmedNumber);
     // console.log('DATA', DATA);
   };
   const NoticeBoardAPI = () => {
@@ -481,6 +481,7 @@ function StackHeader(props) {
           }}
         >
           <Text style={{ color: '#cc0000', width: size(110), textAlign:'right' }}>{trimmedNumber}</Text>
+         
         </TouchableOpacity>
       );
     }
