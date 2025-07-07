@@ -197,7 +197,7 @@ function PropertyPreView(props) {
 
           <View style={styles.iconBg}>
             <View style={styles.DirectionRow}>
-              <Entypo name="location-pin" color="#fff" size={20} />
+              <Entypo name="location-pin" color="#fff" size={20}  />
             </View>
             <Text style={styles.titleStyle}>{Location}</Text>
           </View>

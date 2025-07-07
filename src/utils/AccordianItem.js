@@ -24,16 +24,16 @@ const AccordionItem = ({title, description, date}) => {
         width: '98%',
         borderWidth: 1,
         elevation: 2,
-        
+        backgroundColor:'red'
       }}>
       <TouchableOpacity onPress={toggleAccordion}>
-        <Card.Title title={title} style={{color: 'red'}} />
+        <Card.Title title={title} titleStyle={{color: 'white'}}  />
         <Text
           style={{
             alignSelf: 'flex-end',
             margin: 3,
             fontWeight: '400',
-            color: '#D10404',
+            color: 'white',
           }}>
           {Dateitem[0]}
         </Text>

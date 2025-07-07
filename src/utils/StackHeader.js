@@ -270,11 +270,15 @@ function StackHeader(props) {
         onRequestClose={() => setModalVisible(false)}
       >
         <View style={styles.modalContainer}>
+          
+ 
           <View style={styles.modalContent}>
+           <View style={{height:40, backgroundColor:'red', width:'100%', borderTopLeftRadius: 8, borderTopRightRadius: 8,}}>
             <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
               <Text style={styles.closeText}>✕</Text>
             </TouchableOpacity>
-            <ScrollView>
+            </View>
+            <ScrollView style={{padding: 20, maxHeight: '90%'}}>
               {emergencyData.map((item) => (
                 <View key={item.id} style={styles.modalItem}>
                   <Text style={styles.modalTitle}>{item.title}</Text>
@@ -391,7 +395,8 @@ function StackHeader(props) {
         />
         <View
           style={{
-            minHeight: 250,
+            // minHeight: 250,
+            minHeight: '50%',
             backgroundColor: '#fff',
             paddingVertical: 16,
             paddingHorizontal: 8,
@@ -451,6 +456,7 @@ function StackHeader(props) {
                       // paddingVertical: 8,
                       paddingHorizontal: size(16),
                       height:size(75),
+                      // height:size('10%')
                     }}>
                     <MaterialCommunityIcons
                       name={item.icon}
@@ -469,7 +475,7 @@ function StackHeader(props) {
                       {item?.title}
                     </Text>
 
-                    <View>
+                    <View style={{justifyContent:'flex-end', height: size(70)}}>
   {item.phone.split('/').map((phoneNumber, index) => {
     const trimmedNumber = phoneNumber.trim();  // Remove any extra spaces
     if (trimmedNumber) {  // Check if the number is not empty
@@ -607,7 +613,7 @@ const styles = StyleSheet.create({
     maxHeight: '80%',
     backgroundColor: '#fff',
     borderRadius: 8,
-    padding: 20,
+    // padding: 20,
     shadowColor: '#000',
     shadowOpacity: 0.25,
     shadowRadius: 4,
@@ -619,16 +625,24 @@ const styles = StyleSheet.create({
   closeText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: 'white',
+  marginHorizontal:15,
+  marginTop:5,
   },
   modalItem: {
     marginBottom: 15,
   },
   modalTitle: {
+    width:'100%',
+    // height: 40,
+  paddingHorizontal: 15,
+    paddingVertical: 10,
+    borderRadius: 8,
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 5,
-    color:'firebrick'
+    color:'white',
+    backgroundColor:'red',
   },
   modalDescription: {
     fontSize: 16,

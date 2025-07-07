@@ -52,6 +52,9 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontSize: 11,
+    height:40,
+    width: 80,  
+    textAlign: 'center',
     color: '#000',
     paddingVertical: 6,
   },
