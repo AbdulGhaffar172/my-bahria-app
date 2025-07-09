@@ -49,6 +49,7 @@ import GalleryPreview from '../screens/Gallery/PictureCardSample/GalleryPreview'
 import DirectoryPreView from '../screens/BottomNavigationTabs/Directories/DirectoryPreView';
 import Communitywall from '../screens/Communitywall/Communitywall';
 import Constructionupdate from '../screens/Counstructionupdate/Constuctionupdate';
+import ChangePassword from '../ChangePassword/ChangePassword';
 const Stack = createStackNavigator();
 
 function HomeStack(props) {
@@ -453,6 +454,7 @@ function HomeStack(props) {
                 justifyContent: 'center',
                 alignItems: 'center',
               }}>
+              
               {/* <TouchableOpacity
               style={{
                 paddingTop: 4,
@@ -488,7 +490,7 @@ function HomeStack(props) {
           ),
         }}
       />
-
+    
       <Stack.Screen name="Blog" component={Blog} />
       <Stack.Screen
         options={{title: 'Settings'}}
@@ -497,7 +499,7 @@ function HomeStack(props) {
       />
 
       <Stack.Screen name="News" component={News} />
-
+        <Stack.Screen name="ChangePassword" component={ChangePassword} />
       <Stack.Screen
         options={{
           title: 'Edit Profile',

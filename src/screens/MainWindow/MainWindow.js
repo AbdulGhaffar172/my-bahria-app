@@ -325,11 +325,10 @@ function MainWindow(props) {
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => {
-                // props.selectDrawerTab('Resgister Your Business');
+             
                 closeDrawer();
                 props.navigation.navigate('registerBusiness');
-                // setShowBottomTabs(false);
-                //   props.navigation.navigate('registerBusiness');
+              
               }}>
               <DrawerItemSample
                 name="business-time"
@@ -343,27 +342,39 @@ function MainWindow(props) {
                 closeDrawer();
                 props.navigation.navigate('manageSells');
                 // setShowBottomTabs(false);
-                // props.navigation.navigate('manageSells');
+                
               }}>
               <DrawerItemSample
-                name="photo-video"
-                lable="Sell / Purchase"
+                name='hand-holding-usd'
+                lable="Manage Sell / Purchase"
                 selected={props.drawerActiveTab}
               />
             </TouchableOpacity>
 
             <TouchableOpacity
               onPress={() => {
-                // props.selectDrawerTab('Manage Sell / Purchase');
+                
                 closeDrawer();
                 props.navigation.navigate('ManageProperties');
-                // setShowBottomTabs(false);
-                // props.navigation.navigate('manageSells');
+                
               }}>
               <DrawerItemSample
                 name="photo-video"
                 lable="Manage Properties"
-                // selected={props.drawerActiveTab}
+                
+              />
+            </TouchableOpacity>
+              <TouchableOpacity
+              onPress={() => {
+             
+                closeDrawer();
+                props.navigation.navigate('ChangePassword');
+              
+              }}>
+              <DrawerItemSample
+                name="user-lock"
+                lable="Change Password"
+                selected={props.drawerActiveTab}
               />
             </TouchableOpacity>
           </View>
@@ -371,9 +382,7 @@ function MainWindow(props) {
         <View style={{width: '50%'}}>
           <TouchableOpacity
             onPress={() => {
-              // setSelected();
-              // dispatch({type: USER_TOKEN, payload: null});
-              // dispatch({type: USER_DATA, payload: null});
+          
               console.log(props, 'workng');
               props.setToken(null);
               setTimeout(() => {

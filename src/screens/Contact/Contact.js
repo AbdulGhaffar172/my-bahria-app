@@ -15,7 +15,9 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import {useSelector} from 'react-redux';
 import {useState} from 'react';
 import {ToastAndroid} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 function Contact(props) {
+  const navigation = useNavigation();
   const states = useSelector(state => state.ConstantReducer);
   console.log(states?.user_token, 'contact');
   const [name, setName] = useState('');
@@ -32,7 +34,7 @@ function Contact(props) {
       ? ToastAndroid.show('Phone Number Field  Empty', ToastAndroid.SHORT)
       : message === ''
       ? ToastAndroid.show('Message Field Empty', ToastAndroid.SHORT)
-      : Contactus();
+      : Contactus(); navigation.goBack();
   };
   const Contactus = async () => {
     var myHeaders = new Headers();
@@ -110,7 +112,7 @@ function Contact(props) {
             theme={{colors: {text: '#000', primary: 'firebrick'}}}
           />
 
-          <TouchableOpacity style={styles.btnBg} onPress={ContactUS}>
+          <TouchableOpacity style={styles.btnBg} onPress={()=> {ContactUS(); }}>
             <Text style={styles.btnLabel}>Send</Text>
             <FontAwesome name="send" size={14} color="#fff" />
           </TouchableOpacity>

@@ -29,7 +29,9 @@ import {USER_DATA, USER_TOKEN} from '../../redux/Constant/Constant.action';
 import {useSelector, useDispatch} from 'react-redux';
 import {useEffect} from 'react';
 import {APIS} from '../../utils/URLS/Urls';
+import { useNavigation } from '@react-navigation/native';
 function EditProfile(props) {
+  const navigation = useNavigation();
   const states = useSelector(state => state.ConstantReducer);
   const dispatch = useDispatch();
   const DEFAULT_IMAGE = require('../../Drawables/profile_pic.png');
@@ -284,6 +286,7 @@ function EditProfile(props) {
         if (status === 'success') {
           props.uplaodImage(image.path);
           ToastAndroid.show('Update Image', ToastAndroid.LONG);
+                              navigation.goBack();
         } else {
           ToastAndroid.show('SomeThing Went Wrong', ToastAndroid.LONG);
         }

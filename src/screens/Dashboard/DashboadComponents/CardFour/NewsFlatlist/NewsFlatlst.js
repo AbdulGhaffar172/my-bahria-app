@@ -11,32 +11,63 @@ function NewsFlatlist(props) {
   const [isLoading, setLoading] = useState(true);
   const states = useSelector(state => state.ConstantReducer);
 
+  // const getAllNews = async () => {
+  //   await fetch(APIS.get_news_list, {
+  //     method: 'GET',
+  //     headers: {
+  //       Authorization: 'Bearer ' + states.user_token,
+  //       Accept: 'application/json',
+  //       'Content-Type': 'application/json',
+  //     },
+  //   })
+  //     .then(response => response.json())
+  //     // .then(res => res)
+  //     .then(({allnews}) => {
+  //       setAllNews(allnews);
+  //     })
+  //     .catch(error => {
+  //       return console.error(error);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // };
   const getAllNews = async () => {
-    await fetch(APIS.get_news_list, {
+  setLoading(true);
+  try {
+    const response = await fetch(APIS.get_news_list, {
       method: 'GET',
       headers: {
         Authorization: 'Bearer ' + states.user_token,
         Accept: 'application/json',
         'Content-Type': 'application/json',
       },
-    })
-      .then(response => response.json())
-      // .then(res => res)
-      .then(({allnews}) => {
-        setAllNews(allnews);
-      })
-      .catch(error => {
-        return console.error(error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
+    });
 
-  useEffect(async () => {
-    setLoading(true);
-    getAllNews();
-  }, []);
+    const { allnews } = await response.json();
+
+    if (allnews?.length > 0) {
+      // Sort by date descending (latest first)
+      const sortedNews = allnews.sort(
+        (a, b) => new Date(b.news_date) - new Date(a.news_date)
+      );
+      setAllNews(sortedNews);
+    }
+  } catch (error) {
+    console.error(error);
+  } finally {
+    setLoading(false);
+  }
+};
+useEffect(() => {
+  getAllNews();
+}, []);
+
+
+  // useEffect(async () => {
+  //   setLoading(true);
+  //   getAllNews();
+  // }, []);
   const renderItem = ({item}) => {
     console.log('🚀 ~ file: NewsFlatlst.js:41 ~ renderItem ~ item:', item);
 

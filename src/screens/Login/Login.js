@@ -6,6 +6,9 @@ import {
   ToastAndroid,
   ActivityIndicator,
   Modal,
+  Touchable,
+  TouchableOpacity,
+  Linking
 } from 'react-native';
 import React, {Component, useState, useReducer, useEffect} from 'react';
 
@@ -26,6 +29,7 @@ import {USER_DATA, USER_TOKEN} from '../../redux/Constant/Constant.action';
 import {useDispatch, useSelector, useStore} from 'react-redux';
 import {store} from '../../redux/store';
 import {ACTION_PROFILE_IMAGE} from '../../redux/tabs_handler/actionTypes';
+import {GoogleSignin} from '@react-native-google-signin/google-signin';
 // ACTION_PROFILE_IMAGE
 function Login(props) {
   const [isOffline, setOfflineStatus] = useState(false);
@@ -61,6 +65,17 @@ function Login(props) {
           'One of the input field is empty',
           ToastAndroid.SHORT,
         );
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      await GoogleSignin.hasPlayServices();
+      const userInfo = await GoogleSignin.signIn();
+      console.log('User Info:', userInfo);
+      // Handle sign-in success
+    } catch (error) {
+      console.error('Google Sign-In Error:', error);
+    }
   };
 
   // const getNetInfo = () => {
@@ -234,7 +249,9 @@ function Login(props) {
           // OnPRESS={() => verifyScreen()}
           OnPRESS={loginSuccess}
         />
-
+<TouchableOpacity onPress={handleGoogleLogin} >
+  <Image source={require('../../Assets/Images/google.png')} style={{height: 40, width: 40}} />
+</TouchableOpacity>
         {/* <Button medium style={styles.loginBtn} onPress={() => verifyScreen()}>
           <Text style={styles.loginText}>Login</Text>
         </Button> */}

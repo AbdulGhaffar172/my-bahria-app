@@ -18,8 +18,7 @@ import RenderHTML from 'react-native-render-html';
 import {connect} from 'react-redux';
 import ItemSample from '../ItemSample/ItemSample';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-// import {BLOGS_LIST} from '../../../'
-// import {  } from "../../../";
+
 import {BLOGS_LIST} from '../../../../../utils/URLS';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {onpenCloseModal} from '../../../../../redux/Actions/Blogs.action';
@@ -35,67 +34,58 @@ function BlogsFlatlist(props) {
   const [data, setData] = useState(null);
   const contentWidth = Dimensions.get('window').width;
 
+  // const getAllBlogs = async () => {
+  //   await fetch(APIS.get_all_blogs, {
+  //     method: 'GET',
+  //     headers: {
+  //       Authorization: 'Bearer ' + states.user_token,
+  //       Accept: 'application/json',
+  
+  //       'Content-Type': 'application/json',
+  //     },
+  //   })
+  //     .then(response => response.json())
+  //     .then(blogs => {
+  //       setBlogsList(blogs.blogs), console.log('bloglist',blogsList);
+  //     })
+  //     .catch(error => {
+  //       return console.error(error);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // };
   const getAllBlogs = async () => {
-    await fetch(APIS.get_all_blogs, {
+  setLoading(true); // move this here to prevent race condition
+  try {
+    const response = await fetch(APIS.get_all_blogs, {
       method: 'GET',
       headers: {
         Authorization: 'Bearer ' + states.user_token,
         Accept: 'application/json',
         'Content-Type': 'application/json',
       },
-    })
-      .then(response => response.json())
-      .then(blogs => {
-        setBlogsList(blogs.blogs), console.log('bloglist',blogsList);
-      })
-      .catch(error => {
-        return console.error(error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
-  // console.log(BLOGS_LIST, 'in blogflatlis');
-  // const [ITEMS, setITEMS] = useState([
-  //   {
-  //     title:
-  //       'Businesses Businesses Businesses Businesses Businesses Businesses Businesses Businesses',
-  //     image: require('../../../../../Drawables/latest-5.png'),
-  //     time: '24 april 2021',
-  //     author: 'tanveer',
-  //     detailSection:
-  //       'It is a unique survey number or plot number to allotted to any specific piece of land. A khasra number can have 8 kanals or one acre at maximum. However, for some cases, the khasra number can exceed one acre such as if the land is hilly or barren. If the piece of land holds any building the column will mention ‘Ghair Mumkin’, ‘Chai’ if it is irrigated by wells, ‘Nehri’ or ‘Aabi’ if it is by canals.',
-  //   },
-  //   {
-  //     title: 'Complaints Offices',
-  //     image: require('../../../../../Drawables/latest-2.png'),
-  //     time: '2 may 2021',
-  //     author: 'khan',
-  //     detailSection:
-  //       'It is a unique survey number or plot number to allotted to any specific piece of land. A khasra number can have 8 kanals or one acre at maximum. However, for some cases, the khasra number can exceed one acre such as if the land is hilly or barren. If the piece of land holds any building the column will mention ‘Ghair Mumkin’, ‘Chai’ if it is irrigated by wells, ‘Nehri’ or ‘Aabi’ if it is by canals.',
-  //   },
-  //   {
-  //     title: 'Account',
-  //     image: require('../../../../../Drawables/latest-5.png'),
-  //     time: '24 april 2021',
-  //     author: 'tanveer',
-  //     detailSection:
-  //       'It is a unique survey number or plot number to allotted to any specific piece of land. A khasra number can have 8 kanals or one acre at maximum. However, for some cases, the khasra number can exceed one acre such as if the land is hilly or barren. If the piece of land holds any building the column will mention ‘Ghair Mumkin’, ‘Chai’ if it is irrigated by wells, ‘Nehri’ or ‘Aabi’ if it is by canals.',
-  //   },
-  //   {
-  //     title: ' Offices',
-  //     image: require('../../../../../Drawables/latest-2.png'),
-  //     time: '2 may 2021',
-  //     author: 'khan',
-  //     detailSection:
-  //       'It is a unique survey number or plot number to allotted to any specific piece of land. A khasra number can have 8 kanals or one acre at maximum. However, for some cases, the khasra number can exceed one acre such as if the land is hilly or barren. If the piece of land holds any building the column will mention ‘Ghair Mumkin’, ‘Chai’ if it is irrigated by wells, ‘Nehri’ or ‘Aabi’ if it is by canals.It is a unique survey number or plot number to allotted to any specific piece of land. A khasra number can have 8 kanals or one acre at maximum. However, for some cases, the khasra number can exceed one acre such as if the land is hilly or barren. If the piece of land holds any building the column will mention ‘Ghair Mumkin’, ‘Chai’ if it is irrigated by wells, ‘Nehri’ or ‘Aabi’ if it is by canals.It is a unique survey number or plot number to allotted to any specific piece of land. A khasra number can have 8 kanals or one acre at maximum. However, for some cases, the khasra number can exceed one acre such as if the land is hilly or barren. If the piece of land holds any building the column will mention ‘Ghair Mumkin’, ‘Chai’ if it is irrigated by wells, ‘Nehri’ or ‘Aabi’ if it is by canals.',
-  //   },
-  // ]);
+    });
+
+    const blogs = await response.json();
+
+    if (blogs?.blogs?.length > 0) {
+      // Sort by date descending (latest first)
+      const sortedBlogs = blogs.blogs.sort((a, b) => new Date(b.blog_date) - new Date(a.blog_date));
+      setBlogsList(sortedBlogs);
+      setData(sortedBlogs);
+    }
+  } catch (error) {
+    console.error(error);
+  } finally {
+    setLoading(false);
+  }
+};
+
+  
 
   const IMAGES_BASE_URL = 'https://mybahria.com.pk/storage/images/';
   const [currentItem, setCurrentItem] = useState([]);
-  // const [isLoading, setLoading] = useState(true);
-
   const renderItem = ({item}) => {
     return (
       <TouchableOpacity
@@ -106,7 +96,7 @@ function BlogsFlatlist(props) {
         }}>
         <ItemSample
           ITEM={item}
-          // navigation={props.navigation}
+         
           title={item.title}
           IMG={item.image}
           time={item.time}
@@ -117,15 +107,17 @@ function BlogsFlatlist(props) {
     );
   };
 
-  useEffect(() => {
-    setLoading(true);
-    getAllBlogs();
-    setData(blogsList);
+  // useEffect(() => {
+  //   setLoading(true);
+  //   getAllBlogs();
+  //   setData(blogsList);
 
-    // setTimeout(() => {
-    //   setLoading(false);
-    // }, 1500);
-  }, []);
+ 
+  // }, []);
+  useEffect(() => {
+  getAllBlogs();
+}, []);
+
   return (
     <View>
       {Loading ? (
@@ -155,8 +147,7 @@ function BlogsFlatlist(props) {
                   flexDirection: 'row',
                   alignItems: 'center',
                   justifyContent: 'flex-start',
-                  // marginBottom: 50,
-                  // paddingHorizontal: 8,
+
                 }}>
                 <TouchableOpacity
                   style={{marginHorizontal: 16}}
@@ -170,21 +161,11 @@ function BlogsFlatlist(props) {
                 </Text>
               </View>
 
-              {/* body section */}
-              {/* title
-        image
-      time
-      author */}
               <ScrollView style={{backgroundColor: '#fff'}}>
                 <View style={{flexGrow: 1}}>
                   <Text
                     style={{
-                      // marginVertical: 8,
-                      // paddingHorizontal: 8,
-                      // fontSize: 13,
-                      // textAlign: 'justify',
-                      // fontWeight: 'bold',
-                      // // color: '#cc000090',
+                   
                       textAlign: 'center',
                       fontSize: 16,
                       backgroundColor: '#ddd',
@@ -237,15 +218,6 @@ function BlogsFlatlist(props) {
       />
                   </View>
 
-                  {/* <Text
-              style={{
-                fontSize: 12,
-                textAlign: 'justify',
-                paddingHorizontal: 8,
-                marginVertical: 16,
-              }}>
-              {currentItem.description}
-            </Text> */}
                 </View>
               </ScrollView>
             </Modal>
