@@ -378,7 +378,7 @@ function Buy_Sells(props) {
                       <Text style={styles.titleStyle}>
                         {currentItem['category_item_info'] === null || undefined
                           ? null
-                          : currentItem['category_item_info']?.title}
+                          : currentItem.category}
                       </Text>
                     </View>
 
@@ -396,7 +396,7 @@ function Buy_Sells(props) {
                           size={20}
                         />
                       </View>
-                      <Text style={styles.titleStyle}>{currentItem.price}</Text>
+                      <Text style={styles.titleStyle}>{currentItem.sale_price}</Text>
                     </View>
 
                     <View style={styles.iconBg}>
@@ -452,7 +452,7 @@ function Buy_Sells(props) {
                         }}>
                         {currentItem['get_person'] === null || undefined
                           ? null
-                          : currentItem['get_person']?.name}
+                          : currentItem.name}
                       </Text>
                     </View>
 
@@ -466,7 +466,7 @@ function Buy_Sells(props) {
                       }}>
                       {currentItem['get_person'] === null ||
                       undefined ? null : (
-                        <Entypo name="mail" color="#cc0000" size={16} />
+                        <Entypo name="phone" color="#cc0000" size={16} />
                       )}
 
                       <Text
@@ -481,7 +481,7 @@ function Buy_Sells(props) {
                         }}>
                         {currentItem['get_person'] === null || undefined
                           ? null
-                          : currentItem['get_person']?.email}
+                          : currentItem.contactno}
                       </Text>
                     </View>
                   </View>

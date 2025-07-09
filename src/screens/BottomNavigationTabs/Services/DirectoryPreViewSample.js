@@ -83,7 +83,7 @@ function DirectoryPreViewSample(props) {
 
   const getServicesDetail = async (id) => {
     try {
-      setLoading(true); // Ensure loading state is set before fetch begins
+      setLoading(true); 
       const response = await fetch(APIS.post_service_detail, {
         method: 'POST',
         headers: {
@@ -91,7 +91,7 @@ function DirectoryPreViewSample(props) {
           Accept: 'application/json',
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ category_name: id }),
+        body: JSON.stringify({ cid: props.route.params.id }),
       });
   
       if (!response.ok) {

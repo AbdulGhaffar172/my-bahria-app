@@ -29,7 +29,7 @@ import {USER_DATA, USER_TOKEN} from '../../redux/Constant/Constant.action';
 import {useDispatch, useSelector, useStore} from 'react-redux';
 import {store} from '../../redux/store';
 import {ACTION_PROFILE_IMAGE} from '../../redux/tabs_handler/actionTypes';
-import {GoogleSignin} from '@react-native-google-signin/google-signin';
+import {GoogleSignin,  statusCodes} from '@react-native-google-signin/google-signin';
 // ACTION_PROFILE_IMAGE
 function Login(props) {
   const [isOffline, setOfflineStatus] = useState(false);
@@ -66,29 +66,34 @@ function Login(props) {
           ToastAndroid.SHORT,
         );
   };
+useEffect(() => {
+    GoogleSignin.configure({
+      webClientId: '290940596703-sbmm4ornvd5aq35evbkg8ch7g9gku90l.apps.googleusercontent.com',
+    });
+  }, []);
 
   const handleGoogleLogin = async () => {
     try {
-      await GoogleSignin.hasPlayServices();
-      const userInfo = await GoogleSignin.signIn();
-      console.log('User Info:', userInfo);
-      // Handle sign-in success
-    } catch (error) {
-      console.error('Google Sign-In Error:', error);
-    }
+            await GoogleSignin.hasPlayServices();
+            const userInfo = await GoogleSignin.signIn();
+            console.log(userInfo, 'userinfo');
+            setuserInfo(userInfo); // Store userInfo
+            return userInfo; // Return userInfo
+        } catch (error) {
+            console.error('Google Sign-In Error:', error);
+            if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+                Alert.alert('Google Sign-In Cancelled');
+            } else if (error.code === statusCodes.IN_PROGRESS) {
+                Alert.alert('Google Sign-In in progress');
+            } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+                Alert.alert('PLAY_SERVICES_NOT_AVAILABLE');
+            } else {
+                Alert.alert('Google Sign-In Error', error.message);
+            }
+            return null; // Return null to indicate failure
+        }
   };
 
-  // const getNetInfo = () => {
-  //   // To get the network state once
-  //   !netInfo
-  //     ? ToastAndroid.show('please connect Internet', ToastAndroid.BOTTOM)
-  //     : user_email && user_password
-  //     ? loginUser()
-  //     : ToastAndroid.show(
-  //         'One of the input field is empty',
-  //         ToastAndroid.SHORT,
-  //       );
-  // };
 
   function managePasswordVisibility() {
     setPasswordVisibility(!PasswordVisibility);
@@ -110,12 +115,6 @@ function Login(props) {
       type: USER_DATA,
       payload: {token, user, ProfileImage: user?.avatar},
     });
-    // dispatch({type: USER_DATA, payload: user});
-    // dispatch({type: ACTION_PROFILE_IMAGE, payload: user.avatar});
-    // console.log(states.user_token, 'login');
-    // console.log(states.user_data, 'login');
-
-    // props.navigation.navigate('HomeStack');
     console.log('usertoken', token);
      
     if (token) {

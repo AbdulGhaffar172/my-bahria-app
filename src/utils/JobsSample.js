@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+
 import HTMLView from 'react-native-htmlview';
 
 import {
@@ -113,10 +114,14 @@ function MODAL_VIEW(props) {
           source={{uri: `${props.IMAGES_BASE_URL}${ITEM.image}`}}
         />
 
-        <View style={{paddingHorizontal: 16}}>
-          <Text numberOfLines={2} style={styles.title}>
-            {ITEM.company_name}
+        <View style={{paddingHorizontal: 16,}}>
+          <View style={{flexDirection: 'row', alignItems: 'center', }} >
+       {/* <FontAwesome name="building" color="#cc0000" size={12} style={{marginRight: 5}} /> */}
+       <Text style={styles.title}>Company Name:</Text>
+          <Text numberOfLines={2} style={{...styles.description, color: '#000'}}>
+           {ITEM.company_name}
           </Text>
+          </View>
           <View
             style={{
               flexDirection: 'row',
@@ -124,17 +129,36 @@ function MODAL_VIEW(props) {
               marginVertical: 4,
               width: '100%',
             }}>
-            <FontAwesome
-              style={{alignSelf: 'flex-start'}}
-              name="map-marker"
-              color="#cc0000"
-              size={12}
-            />
+             <Text style={styles.title}>Location:</Text>
             <Text
               // numberOfLines={2s}
               style={{...styles.description, marginTop: 0, color: '#000'}}>
-              Locations : {ITEM.address}
+              {ITEM.address}
             </Text>
+          </View>
+           <View style={{flexDirection: 'row', alignItems: 'center', }} >
+        <Text style={styles.title}>Job Type:</Text>
+          <Text numberOfLines={2} style={{...styles.description, color: '#000'}}>
+           {ITEM.job_type}
+          </Text>
+          </View>
+           <View style={{flexDirection: 'row', alignItems: 'center', }} >
+        <Text style={styles.title}>Salary:</Text>
+          <Text numberOfLines={2} style={{...styles.description, color: '#000'}}>
+           {ITEM.salary}
+          </Text>
+          </View>
+           <View style={{flexDirection: 'row', alignItems: 'center', }} >
+       <Text style={styles.title}>Contact:</Text>
+          <Text numberOfLines={2} style={{...styles.description, color: '#000'}}>
+           {ITEM.contact}
+          </Text>
+          </View>
+           <View style={{flexDirection: 'row', alignItems: 'center', }} >
+        <Text style={styles.title}>Experience:</Text>
+          <Text numberOfLines={2} style={{...styles.description, color: '#000'}}>
+           {ITEM.experience_required}
+          </Text>
           </View>
           {/* <Text
             numberOfLines={2}
@@ -152,15 +176,17 @@ function MODAL_VIEW(props) {
             }}>
             {ITEM.job_description}
           </Text> */}
+          <Text style={styles.title1}>Description:</Text>
           <ScrollView>
             <View
               style={{
-                marginTop: 16,
+                // marginTop: 16,
                 width: '100%',
                 flex: 1,
                 // backgroundColor: '#dddddd50',
                 paddingHorizontal: 12,
               }}>
+                 
               <RenderHTML
         contentWidth={contentWidth}
         source={{ html: ITEM.job_description }}
@@ -218,6 +244,12 @@ const styles = StyleSheet.create({
     color: '#cc0000',
     fontWeight: 'bold',
     fontSize: 14,
+  },
+   title1: {
+    color: '#cc0000',
+    fontWeight: 'bold',
+    fontSize: 14,
+    marginTop: 8,
   },
   description: {
     // marginTop: 4,
