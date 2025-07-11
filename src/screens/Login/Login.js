@@ -40,6 +40,9 @@ function Login(props) {
   const [user_email, setuser_email] = useState();
   const [user_password, setuser_password] = useState();
   const [isLoading, setisLoading] = useState(false);
+  const [googleSigningIn, setGoogleSigningIn] = useState(false);
+  const [googleUserInfo, setGoogleUserInfo] = useState(null);
+
   // const store = useStore();
   // console.log(store.getState());
   const dispatch = useDispatch();
@@ -68,31 +71,39 @@ function Login(props) {
   };
 useEffect(() => {
     GoogleSignin.configure({
-      webClientId: '290940596703-sbmm4ornvd5aq35evbkg8ch7g9gku90l.apps.googleusercontent.com',
+      webClientId: '784320930337-3mhrvbodfnk2jd15csj7qol8cbruijab.apps.googleusercontent.com',
     });
   }, []);
 
-  const handleGoogleLogin = async () => {
-    try {
-            await GoogleSignin.hasPlayServices();
-            const userInfo = await GoogleSignin.signIn();
-            console.log(userInfo, 'userinfo');
-            setuserInfo(userInfo); // Store userInfo
-            return userInfo; // Return userInfo
-        } catch (error) {
-            console.error('Google Sign-In Error:', error);
-            if (error.code === statusCodes.SIGN_IN_CANCELLED) {
-                Alert.alert('Google Sign-In Cancelled');
-            } else if (error.code === statusCodes.IN_PROGRESS) {
-                Alert.alert('Google Sign-In in progress');
-            } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-                Alert.alert('PLAY_SERVICES_NOT_AVAILABLE');
-            } else {
-                Alert.alert('Google Sign-In Error', error.message);
-            }
-            return null; // Return null to indicate failure
-        }
-  };
+ const handleGoogleLogin = async () => {
+  if (googleSigningIn) {
+    console.warn('Google Sign-In already in progress');
+    return;
+  }
+
+  try {
+    setGoogleSigningIn(true);
+    await GoogleSignin.hasPlayServices();
+    const userInfo = await GoogleSignin.signIn();
+    console.log(userInfo, 'userinfo');
+    setGoogleUserInfo(userInfo); // ✅ Save user info correctly
+  } catch (error) {
+    console.error('Google Sign-In Error:', error);
+    if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+      ToastAndroid.show('Google Sign-In Cancelled', ToastAndroid.SHORT);
+    } else if (error.code === statusCodes.IN_PROGRESS) {
+      ToastAndroid.show('Google Sign-In in progress', ToastAndroid.SHORT);
+    } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+      ToastAndroid.show('Play Services Not Available', ToastAndroid.SHORT);
+    } else {
+      ToastAndroid.show(error.message || 'Sign-In Error', ToastAndroid.SHORT);
+    }
+  } finally {
+    setGoogleSigningIn(false);
+  }
+};
+
+
 
 
   function managePasswordVisibility() {

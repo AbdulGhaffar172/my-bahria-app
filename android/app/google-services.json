@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "784320930337",
+    "project_id": "mybahria-4e85e",
+    "storage_bucket": "mybahria-4e85e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:784320930337:android:de1259e82a06adc9dcf960",
+        "android_client_info": {
+          "package_name": "com.mybahriaapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "784320930337-ftlsonq22dn2fe194od5hiq36i7b9mbi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mybahriaapp",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "784320930337-3mhrvbodfnk2jd15csj7qol8cbruijab.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASaLRil2l1YYmTPTlKyIKFmzervoSukpQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "784320930337-3mhrvbodfnk2jd15csj7qol8cbruijab.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

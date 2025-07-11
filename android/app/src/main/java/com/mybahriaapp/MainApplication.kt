@@ -1,4 +1,4 @@
-package com.bahriaapp
+package com.mybahriaapp
 
 import android.app.Application
 import com.facebook.react.PackageList

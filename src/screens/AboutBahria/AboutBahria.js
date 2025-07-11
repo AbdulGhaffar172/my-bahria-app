@@ -294,7 +294,6 @@ function AboutBahria(props) {
             borderTopLeftRadius: on ? 15 : 0,
 
             backgroundColor: 'transparent',
-
             alignItems: 'center',
             justifyContent: 'space-between',
             paddingHorizontal: 16,
