@@ -75,33 +75,42 @@ useEffect(() => {
     });
   }, []);
 
- const handleGoogleLogin = async () => {
-  if (googleSigningIn) {
-    console.warn('Google Sign-In already in progress');
-    return;
-  }
+const handleGoogleLogin = async () => {
+  if (googleSigningIn) return;
 
   try {
     setGoogleSigningIn(true);
+
     await GoogleSignin.hasPlayServices();
+
+    // Force account picker every time
+    await GoogleSignin.signOut();
+
     const userInfo = await GoogleSignin.signIn();
-    console.log(userInfo, 'userinfo');
-    setGoogleUserInfo(userInfo); // ✅ Save user info correctly
+    console.log('userinfo:', userInfo);
+
+    global.userInfo = userInfo;
+    console.log('global userinfo:', global.userInfo);
+    // Create login session
+    const mockToken = userInfo.idToken;
+    const mockUser = {
+      email: userInfo.user.email,
+      name: userInfo.user.name,
+      avatar: userInfo.user.photo,
+      verified: 'Yes',
+      
+    };
+
+    login({token: mockToken, user: mockUser});
+
   } catch (error) {
     console.error('Google Sign-In Error:', error);
-    if (error.code === statusCodes.SIGN_IN_CANCELLED) {
-      ToastAndroid.show('Google Sign-In Cancelled', ToastAndroid.SHORT);
-    } else if (error.code === statusCodes.IN_PROGRESS) {
-      ToastAndroid.show('Google Sign-In in progress', ToastAndroid.SHORT);
-    } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-      ToastAndroid.show('Play Services Not Available', ToastAndroid.SHORT);
-    } else {
-      ToastAndroid.show(error.message || 'Sign-In Error', ToastAndroid.SHORT);
-    }
+    ToastAndroid.show(error.message || 'Sign-In Error', ToastAndroid.SHORT);
   } finally {
     setGoogleSigningIn(false);
   }
 };
+
 
 
 

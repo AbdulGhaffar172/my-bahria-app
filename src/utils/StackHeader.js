@@ -212,13 +212,19 @@ function StackHeader(props) {
                 borderRadius: 50,
                 borderColor: 'firebrick',
               }}
-              source={!props.userImage ? DEFAULT_IMAGE : {uri: props.userImage}}
+              source={
+    props.userImage
+      ? { uri: props.userImage }
+      : global?.userInfo?.user?.photo
+      ? { uri: global.userInfo.user.photo }
+      : DEFAULT_IMAGE
+  }
             />
           </TouchableOpacity>
 
           <View style={{ flex:0.5,marginHorizontal: 8}}>
             <Text style={{fontWeight: 'bold', color: 'firebrick'}}>
-              {user?.name}
+              {user?.name ? user.name : global?.userInfo?.user?.name}
             </Text>
             <Text style={{fontSize: 10, color: 'firebrick'}}>
               {user?.created_at}
