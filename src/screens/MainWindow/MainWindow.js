@@ -371,11 +371,11 @@ function MainWindow(props) {
                 props.navigation.navigate('ChangePassword');
               
               }}>
-              <DrawerItemSample
+              {/* <DrawerItemSample
                 name="user-lock"
                 lable="Change Password"
                 selected={props.drawerActiveTab}
-              />
+              /> */}
             </TouchableOpacity>
           </View>
         </View>

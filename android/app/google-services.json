@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "784320930337-954u2r7dnp1q7eg5mmulqrcq34ii0j2q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mybahriaapp",
+            "certificate_hash": "3fe0b509bf0deddad9eee2113c1a556c85b975eb"
+          }
+        },
+        {
           "client_id": "784320930337-ftlsonq22dn2fe194od5hiq36i7b9mbi.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
