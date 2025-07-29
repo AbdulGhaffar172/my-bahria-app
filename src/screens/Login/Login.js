@@ -11,7 +11,8 @@ import {
   Linking
 } from 'react-native';
 import React, {Component, useState, useReducer, useEffect} from 'react';
-
+import auth from '@react-native-firebase/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 // import {} from 'react-native-elements';
 // import {TextInput} from 'react-native-paper';
 import {TextInput} from 'react-native-paper';
@@ -26,6 +27,7 @@ import {
   constant_initialstate,
 } from '../../redux/Reducers/Constant.reducer';
 import {USER_DATA, USER_TOKEN} from '../../redux/Constant/Constant.action';
+import {setToken, setUserData} from '../../redux/Constant/Constant.action';
 import {useDispatch, useSelector, useStore} from 'react-redux';
 import {store} from '../../redux/store';
 import {ACTION_PROFILE_IMAGE} from '../../redux/tabs_handler/actionTypes';
@@ -34,7 +36,6 @@ import {GoogleSignin,  statusCodes} from '@react-native-google-signin/google-sig
 function Login(props) {
   const [isOffline, setOfflineStatus] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
-
   const [PasswordVisibility, setPasswordVisibility] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   const [user_email, setuser_email] = useState();
@@ -42,16 +43,8 @@ function Login(props) {
   const [isLoading, setisLoading] = useState(false);
   const [googleSigningIn, setGoogleSigningIn] = useState(false);
   const [googleUserInfo, setGoogleUserInfo] = useState(null);
-
-  // const store = useStore();
-  // console.log(store.getState());
   const dispatch = useDispatch();
   const states = useSelector(state => state.ConstantReducer);
-  // console.log(user_token, 'login');
-  // const [state, dispatch] = useReducer(ConstantReducer, constant_initialstate);
-  // const user_token = state.user_token;
-  // console.log('user token : ', user_token);
-
   useEffect(() => {
     const removeNetInfoSubscription = NetInfo.addEventListener(state => {
       const offline = !(state.isConnected && state.isInternetReachable);
@@ -82,27 +75,63 @@ const handleGoogleLogin = async () => {
     setGoogleSigningIn(true);
 
     await GoogleSignin.hasPlayServices();
-
-    // Force account picker every time
-    await GoogleSignin.signOut();
-
+    await GoogleSignin.signOut(); // optional but ensures clean session
     const userInfo = await GoogleSignin.signIn();
-    console.log('userinfo:', userInfo);
+    const idToken = userInfo?.idToken;
 
-    global.userInfo = userInfo;
-    console.log('global userinfo:', global.userInfo);
-    // Create login session
-    const mockToken = userInfo.idToken;
-    const mockUser = {
-      email: userInfo.user.email,
-      name: userInfo.user.name,
-      avatar: userInfo.user.photo,
-      verified: 'Yes',
-      
+    const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+    const firebaseResult = await auth().signInWithCredential(googleCredential);
+    const { user } = firebaseResult;
+
+    const payload = {
+      identifier: user.email,
+      name: user.displayName,
+      role: 'user',
+      token: '',
+      photo: user.photoURL ?? null,
     };
 
-    login({token: mockToken, user: mockUser});
+    const response = await fetch('https://mybahria.com.pk/api/firebase/login', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
 
+    const data = await response.json();
+    console.log('Backend login result:', data);
+    console.log('Token:', data.token)
+    if (data?.user) {
+      const token = data.token;
+
+      // Save to Redux
+      dispatch({
+        type: USER_DATA,
+        payload: {
+          token,
+          user: data.user,
+          ProfileImage: data.user?.avatar,
+        },
+      });
+
+      // Save to AsyncStorage
+      await AsyncStorage.setItem('userToken', token);
+      await AsyncStorage.setItem('userData', JSON.stringify(data.user));
+
+      if (data.user.verified === 'Yes') {
+        ToastAndroid.show('Login Successful', ToastAndroid.SHORT);
+        props.navigation.navigate('BottomTab');
+      } else {
+        ToastAndroid.show(
+          'Your email is not verified. Please verify to access the portal.',
+          ToastAndroid.SHORT
+        );
+      }
+    } else {
+      ToastAndroid.show('Login failed. Please try again.', ToastAndroid.SHORT);
+    }
   } catch (error) {
     console.error('Google Sign-In Error:', error);
     ToastAndroid.show(error.message || 'Sign-In Error', ToastAndroid.SHORT);
@@ -112,17 +141,12 @@ const handleGoogleLogin = async () => {
 };
 
 
-
-
-
   function managePasswordVisibility() {
     setPasswordVisibility(!PasswordVisibility);
   }
 
   function rememberCheckHandler() {
     setIsChecked(!isChecked);
-    // dispatch({type: USER_TOKEN, payload: 'tanveer'});
-    // console.log('new state', state.user_token);
   }
 
   function verifyScreen() {
@@ -268,12 +292,15 @@ const handleGoogleLogin = async () => {
           // OnPRESS={() => verifyScreen()}
           OnPRESS={loginSuccess}
         />
+        <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 20}}>
 <TouchableOpacity onPress={handleGoogleLogin} >
   <Image source={require('../../Assets/Images/google.png')} style={{height: 40, width: 40}} />
 </TouchableOpacity>
-        {/* <Button medium style={styles.loginBtn} onPress={() => verifyScreen()}>
-          <Text style={styles.loginText}>Login</Text>
-        </Button> */}
+<TouchableOpacity >
+  <Image source={require('../../Assets/Images/facebook.jpg')} style={{height: 57, width: 40, backgroundColor:'white'}} />
+</TouchableOpacity>
+</View>
+        
         <Modal visible={modalVisible} animationInTiming={600} transparent>
           <View style={styles.modal}>
             <View style={styles.modalContainer}>

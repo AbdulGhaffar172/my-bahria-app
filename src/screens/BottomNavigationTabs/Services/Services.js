@@ -38,30 +38,38 @@ function Services(props) {
   const [landLineNumber, setlandLineNumber] = useState();
   const [Loading, setLoading] = useState(false);
 
+  console.log("data",props);
+
   const getService = async () => {
-    await fetch(APIS.get_service, {
+  try {
+    const response = await fetch(APIS.get_service, {
       method: 'GET',
       headers: {
         Authorization: 'Bearer ' + states.user_token,
         Accept: 'application/json',
         'Content-Type': 'application/json',
       },
-    })
-      .then(response => response.json())
-      // .then(res => res)
-      .then(({service}) => {
-        console.log(service, 'servicetab');
-        setServices(service);
-      })
-      .catch(error => {
-        return console.error(error);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    });
 
-    // console.log('DATA', DATA);
-  };
+    const json = await response.json();
+    console.log('💬 Full API response:', json);
+
+    // Try to fallback in case 'service' is undefined
+    if (json.service) {
+      setServices(json.service);
+    } else if (Array.isArray(json)) {
+      setServices(json); // maybe it's just an array?
+    } else {
+      console.warn('⚠️ Unexpected service format, setting empty:', json);
+      setServices([]);
+    }
+  } catch (error) {
+    console.error('🔥 Error fetching service data:', error);
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   // useEffect(async () => {
   //   setLoading(true);
@@ -179,32 +187,6 @@ function Services(props) {
         data={services}
         renderItem={({item, index}) => renderItem(item, index)}
       />
-      {/* 
-      <TouchableOpacity
-        onPress={() => setRegisterService(!RegisterService)}
-        style={{
-          position: 'absolute',
-          right: 16,
-          bottom: 16,
-          // backgroundColor: 'skyblsue',
-          justifyContent: 'center',
-          flexDirection: 'row',
-          alignItems: 'center',
-        }}>
-     
-        <View
-          style={{
-            backgroundColor: '#cc0000',
-            // padding: 16,
-            borderRadius: 100,
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: 50,
-            width: 50,
-          }}>
-          <FontAwesome5 name={'plus'} size={18} color="#fff" />
-        </View>
-      </TouchableOpacity> */}
 
       <Modal
         transparent={true}
@@ -281,52 +263,12 @@ function Services(props) {
         animationType="slide"
         // backgroundColor;'red'
         transparent={true}
-        // style
-        // background={'fcba03'}
-        // background="#5C5CFF"
-        // backgroundColo="red"
-        // style={{backgroundColor: '#000'}}
-        // backgroundColor="#ddd"
+
       >
         <TouchableOpacity
           onPress={() => setRegisterService(!RegisterService)}
           style={{flex: 1, backgroundColor: '#00000090'}}
         />
-        {/* <TouchableOpacity
-          onPress={() => setRegisterService(!RegisterService)}
-          style={{
-            // backgroundColor: 'skyblsue',
-            justifyContent: 'center',
-            flexDirection: 'row',
-            alignItems: 'center',
-            alignSelf: 'flex-end',
-            paddingHorizontal: 16,
-            paddingVertical: 8,
-          }}>
-          <Text
-            style={{
-              backgroundColor: '#cc0000',
-              borderRadius: 4,
-              padding: 4,
-              marginRight: 8,
-              color: '#fff',
-            }}>
-            Cancel
-          </Text>
-
-          <View
-            style={{
-              backgroundColor: '#cc0000',
-              // padding: 16,
-              borderRadius: 100,
-              justifyContent: 'center',
-              alignItems: 'center',
-              height: 50,
-              width: 50,
-            }}>
-            <FontAwesome5 name={'times'} size={18} color="#fff" />
-          </View>
-        </TouchableOpacity> */}
         <View
           style={{
             // flexGrow: 1,
@@ -335,10 +277,6 @@ function Services(props) {
             borderTopRightRadius: 15,
             elevation: 12,
             backgroundColor: '#fff',
-            // marginTop: 16,
-            // justifyContent: 'center',
-            // paddingTop: 16,
-            // alignItems: 'center',
             paddingHorizontal: 16,
           }}>
           <View style={{flexDirection: 'row', justifyContent: 'center'}}>
@@ -365,17 +303,6 @@ function Services(props) {
                 height: 50,
                 width: 50,
               }}>
-              {/* <Text
-            style={{
-              backgroundColor: '#cc0000',
-              borderRadius: 4,
-              padding: 4,
-              marginRight: 8,
-              color: '#fff',
-            }}>
-            Cancel
-          </Text> */}
-
               <FontAwesome5 name={'times'} size={18} color="#fff" />
             </TouchableOpacity>
           </View>
@@ -489,19 +416,6 @@ function Services(props) {
     </View>
   );
 }
-
-// const mapPropsToState = state => {
-//   return {
-//     modalVisibility: state.tab,
-//   };
-// };
-
-// const mapPropsToActions = dispatch => {
-//   return {
-//     // openModal: () => dispatch(FilterModalState()),
-//     openServicesModal: () => dispatch(ServiceFilterModalState()),
-//   };
-// };
 
 const mapPropsToActions = dispatch => {
   return {

@@ -30,26 +30,18 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 function SignUp(props) {
   const dispatch = useDispatch();
   const states = useSelector(state => state.ConstantReducer);
-
   const [isAgentBoxChecked, setAgentBoxChecked] = useState(false);
-
   const [PasswordVisibility, setPasswordVisibility] = useState(false);
   const [confirmPasswordVisibility, setconfirmPasswordVisibility] =
     useState(false);
   const [selectedResident, setResident] = useState('');
   const [selectedCity, setCity] = useState('key0');
   const [selectedArea, setArea] = useState('key0');
-
   const [areaId, setareaId] = useState(0);
-  // console.log(Areas, 'Areas');
   const [cityId, setcityId] = useState(0);
-
   const [selectedCategory, setCategory] = useState('key0');
   const [image, setImage] = useState('');
-
   const [isLoading, setisLoading] = useState(false);
-
-  //form data
   const [user_name, setuser_name] = useState();
   const [user_mail, setuser_mail] = useState();
   const [user_no, setuser_no] = useState();
@@ -64,30 +56,7 @@ function SignUp(props) {
   const [company_phone_no, setcompany_phone_no] = useState();
   const [company_mob_no, setcompany_mob_no] = useState();
   const [company_address, setcompany_address] = useState();
-
-  // console.log(cities, 'Cities');
-
   const [cities, setCities] = useState([
-    // {
-    //   id: '1',
-    //   name: 'Lahore',
-    //   value: 'lhr',
-    // },
-    // {
-    //   id: '2',
-    //   name: 'karachi',
-    //   value: 'kr',
-    // },
-    // {
-    //   id: '3',
-    //   name: 'Islamabad',
-    //   value: 'isl',
-    // },
-    // {
-    //   id: '4',
-    //   name: 'Peshawar',
-    //   value: 'pesh',
-    // },
   ]);
   const [Areas, setAreas] = useState([
     {
@@ -100,34 +69,9 @@ function SignUp(props) {
       name: 'BahriaTown',
       value: '2',
     },
-    // {
-    //   id: '3',
-    //   name: 'empty',
-    //   value: 'empty',
-    // },
-    // {
-    //   id: '4',
-    //   name: 'empty',
-    //   value: 'empty',
-    // },s
   ]);
 
   const [category, setCategories] = useState([
-    // {
-    //   id: '1',
-    //   name: 'Coffee',
-    //   value: 'Coffee',
-    // },
-    // {
-    //   id: '2',
-    //   name: 'Bakery',
-    //   value: 'Bakery',
-    // },
-    // {
-    //   id: '3',
-    //   name: 'Shoe Stores',
-    //   value: 'Shoe Stores',
-    // },
   ]);
 
   const setAreaIndex = (item, index) => {
@@ -363,15 +307,6 @@ function SignUp(props) {
     !user_name
       ? ToastAndroid.show('username invalid', ToastAndroid.SHORT)
       : // : !user_mail
-      // ? ToastAndroid.show('user mail invalid', ToastAndroid.SHORT)
-      // : !user_no
-      // ? ToastAndroid.show('user phone number invalid', ToastAndroid.SHORT)
-      // : !user_pass
-      // ? ToastAndroid.show('password invalid', ToastAndroid.SHORT)
-      // : !user_conf_pass
-      // ? ToastAndroid.show('user confirm password invalid', ToastAndroid.SHORT)
-      // : !(user_pass === user_conf_pass)
-      // ? ToastAndroid.show('Passwords not matched', ToastAndroid.SHORT)
       selectedResident === ''
       ? ToastAndroid.show('Select resident type', ToastAndroid.SHORT)
       : selectedCity === 'key0'
@@ -446,80 +381,6 @@ function SignUp(props) {
               onChangeText={val => setuser_name(val)}
               label="Name"
             />
-            {/* 
-            <TextInput
-              theme={{colors: {text: '#000', primary: 'red'}}}
-              labelTextColor="#929294"
-              style={styles.inputStyle}
-              value={user_mail}
-              keyboardType="email-address"
-              onChangeText={val => setuser_mail(val)}
-              label="Email"
-            />
-
-            <TextInput
-              theme={{colors: {text: '#000', primary: 'red'}}}
-              labelTextColor="#929294"
-              style={styles.inputStyle}
-              keyboardType="phone-pad"
-              value={user_no}
-              onChangeText={val => setuser_no(val)}
-              label="Phone number"
-            />
-
-            <TextInput
-              theme={{colors: {text: '#000', primary: 'red'}}}
-              labelTextColor="#929294"
-              style={styles.inputStyle}
-              value={user_pass}
-              onChangeText={val => setuser_pass(val)}
-              label="Password"
-              secureTextEntry={PasswordVisibility}
-              right={
-                <TextInput.Icon
-                  name={() => (
-                    <FontAwesome
-                      name={PasswordVisibility ? 'eye' : 'eye-slash'}
-                      style={{color: 'black', fontSize: 18}}
-                    />
-                  )}
-                  onPress={() => {
-                    handlePasswordVisibility();
-                  }}
-                />
-              }
-            /> */}
-
-            {/* <TextInput
-              theme={{colors: {text: '#000', primary: 'red'}}}
-              labelTextColor="#929294"
-              style={styles.inputStyle}
-              value={user_conf_pass}
-              onChangeText={val => setuser_conf_pass(val)}
-              label="Confirm Password"
-              secureTextEntry={confirmPasswordVisibility}
-              right={
-                <TextInput.Icon
-                  name={() => (
-                    <FontAwesome
-                      name={confirmPasswordVisibility ? 'eye' : 'eye-slash'}
-                      style={{color: 'black', fontSize: 18}}
-                    />
-                  )}
-                  onPress={() => {
-                    handleConfirmPasswordVisibility();
-                  }}
-                />
-              }
-            /> */}
-            {/* <TouchableOpacity
-                onPress={() => handleConfirmPasswordVisibility()}>
-                <FontAwesome
-                  name={confirmPasswordVisibility ? 'eye' : 'eye-slash'}
-                  style={{color: 'black', fontSize: 18}}
-                />
-              </TouchableOpacity> */}
-
             <View style={styles.pickerContainer}>
               <Picker
                 selectedValue={selectedResident}
@@ -568,25 +429,6 @@ function SignUp(props) {
               </Picker>
             </View>
           </View>
-          {/* <View style={styles.checkboxContainer}>
-            <CheckBox
-              onPress={() => RegisterBusinessCheckHandler()}
-              checked={isRegisterChecked}
-              checkedColor="red"
-              style={styles.checkbox}
-            />
-            <Text style={styles.label}>Register Your Business</Text>
-          </View>
-          <View style={styles.checkboxContainer}>
-            <CheckBox
-              onPress={() => TermsCheckHandler()}
-              checked={isTerm_Accepeted}
-              checkedColor="red"
-              style={styles.checkbox}
-            />
-            <Text style={styles.label}>Accept Terms & Conditions?</Text>
-          </View> */}
-
           {isRegisterChecked ? (
             <View style={{width: '90%'}}>
               <TextInput
@@ -597,8 +439,7 @@ function SignUp(props) {
                 onChangeText={val => setcompany_name(val)}
                 label="Business Name"
               />
-
-              <View style={styles.pickerContainer}>
+ <View style={styles.pickerContainer}>
                 <Picker
                   selectedValue={selectedCategory}
                   onValueChange={(item, index) =>
@@ -614,7 +455,6 @@ function SignUp(props) {
                   {categoryItems}
                 </Picker>
               </View>
-
               <TextInput
                 theme={{colors: {text: '#000', primary: 'red'}}}
                 labelTextColor="#929294"
@@ -710,18 +550,7 @@ function SignUp(props) {
               </View>
             </View>
           ) : null}
-          {/* 
-          <View style={styles.checkboxContainer}>
-            <CheckBox
-              onPress={() => AgentCheckHandler()}
-              checked={isAgentBoxChecked}
-              checkedColor="red"
-              style={styles.checkbox}
-            />
-            <Text style={styles.label}>Register As Agent</Text>
-          </View> */}
-
-          <View style={styles.forgotCont}>
+ <View style={styles.forgotCont}>
             <Text
               style={styles.alreadyReg}
               onPress={() => props.navigation.navigate('Login')}>
@@ -742,14 +571,6 @@ function SignUp(props) {
               // OnPRESS={() => props.navigation.navigate('Login')}
               OnPRESS={() => RegistereUser()}
             />
-
-            {/* <Button
-              medium
-              style={styles.loginBtn}
-              // onPress={this.validate}
-            >
-              <Text style={styles.loginText}>Register</Text>
-            </Button> */}
           </View>
         </View>
       </ScrollView>

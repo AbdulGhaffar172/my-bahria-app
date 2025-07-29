@@ -27,6 +27,7 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import {List} from 'react-native-paper';
 import AccordionItem from '../utils/AccordianItem';
 import { width, height, size, fontSize } from "react-native-responsive-sizes";
+import { USER_DATA } from '../redux/Constant/Constant.action';
 function StackHeader(props) {
   const states = useSelector(state => state.ConstantReducer);
   console.log('stackheader states',states);
@@ -52,6 +53,8 @@ function StackHeader(props) {
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const handlePress = () => setExpanded(!expanded);
+    
+  
   const fetchInfoDesk = async () => {
     const requestOptions = {
       method: 'GET',
@@ -178,7 +181,8 @@ function StackHeader(props) {
     //   // cleanup logic here
     // };
   }, []);
-  
+  const users = states?.user_data || {};
+  const profileImage = user?.avatar ? { uri: user.avatar } : DEFAULT_IMAGE;
 
   // console.log(emergency)
   return (
@@ -212,19 +216,13 @@ function StackHeader(props) {
                 borderRadius: 50,
                 borderColor: 'firebrick',
               }}
-              source={
-    props.userImage
-      ? { uri: props.userImage }
-      : global?.userInfo?.user?.photo
-      ? { uri: global.userInfo.user.photo }
-      : DEFAULT_IMAGE
-  }
+              source={profileImage}
             />
           </TouchableOpacity>
 
           <View style={{ flex:0.5,marginHorizontal: 8}}>
             <Text style={{fontWeight: 'bold', color: 'firebrick'}}>
-              {user?.name ? user.name : global?.userInfo?.user?.name}
+              {users?.name || 'User Name'}
             </Text>
             <Text style={{fontSize: 10, color: 'firebrick'}}>
               {user?.created_at}

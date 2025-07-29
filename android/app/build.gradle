@@ -118,7 +118,8 @@ dependencies {
     implementation("com.facebook.react:flipper-integration")
     implementation project(':react-native-vector-icons')
  // ✅ Firebase BoM
-    implementation platform('com.google.firebase:firebase-bom:32.7.3')
+    implementation platform('com.google.firebase:firebase-bom:32.2.2')
+implementation 'com.google.firebase:firebase-auth'
 
     // ✅ Example Firebase SDK - you can add others (Crashlytics, Auth, etc.)
     implementation 'com.google.firebase:firebase-analytics'

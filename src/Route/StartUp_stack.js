@@ -19,7 +19,8 @@ import PasswordChange from '../screens/forgetPassword/PasswordChange';
 const Stack = createStackNavigator();
 ForgetPassword;
 
-function StartUp_stack(props) {
+function 
+StartUp_stack(props) {
   const [count, setCount] = useState(0);
   const [isOffline, setOfflineStatus] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
