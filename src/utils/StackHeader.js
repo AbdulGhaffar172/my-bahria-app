@@ -457,9 +457,10 @@ function StackHeader(props) {
                       justifyContent: 'space-between',
                       alignItems: 'center',
                       // backgroundColor: '#ddd',
-                      // paddingVertical: 8,
+                      paddingVertical: size(7.1),
                       paddingHorizontal: size(16),
-                      height:size(75),
+                    
+                      // height:size(75),
                       // height:size('10%')
                     }}>
                     <MaterialCommunityIcons
@@ -479,7 +480,7 @@ function StackHeader(props) {
                       {item?.title}
                     </Text>
 
-                    <View style={{justifyContent:'flex-end', height: size(70)}}>
+                    <View style={{justifyContent:'center',}}>
   {item.phone.split('/').map((phoneNumber, index) => {
     const trimmedNumber = phoneNumber.trim();  // Remove any extra spaces
     if (trimmedNumber) {  // Check if the number is not empty

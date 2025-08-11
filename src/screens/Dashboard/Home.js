@@ -161,6 +161,24 @@ console.log(latestNotice,'latest')
 
 
   const getAllNews = async () => {
+     const DATA = await fetch(APIS.get_hot_news_list, {
+      headers: {
+        Authorization: 'Bearer ' + user_token,
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+    })
+      .then(response => response.json())
+      // .then(res => res)
+      .then(({hot_news}) => {
+        return {hot_news};
+      })
+      .catch(error => {
+        return console.error(error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
     console.log('Fetching news with token:', states.user_token);
 
 fetch(APIS.get_hot_news_list, {
@@ -175,7 +193,7 @@ fetch(APIS.get_hot_news_list, {
     console.log('Raw response:', text); // <== look here
   })
   .catch(err => console.error('Fetch error:', err));
-
+ return DATA;
   };
   useEffect(() => {
     const backAction = () => {
