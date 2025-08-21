@@ -292,13 +292,11 @@ const handleGoogleLogin = async () => {
           // OnPRESS={() => verifyScreen()}
           OnPRESS={loginSuccess}
         />
-        <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 20}}>
+        <View style={{justifyContent:'center', alignItems: 'center', marginTop: 20}}>
 <TouchableOpacity onPress={handleGoogleLogin} >
   <Image source={require('../../Assets/Images/google.png')} style={{height: 40, width: 40}} />
 </TouchableOpacity>
-<TouchableOpacity >
-  <Image source={require('../../Assets/Images/facebook.jpg')} style={{height: 57, width: 40, backgroundColor:'white'}} />
-</TouchableOpacity>
+
 </View>
         
         <Modal visible={modalVisible} animationInTiming={600} transparent>

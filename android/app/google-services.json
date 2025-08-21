@@ -7,6 +7,59 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:784320930337:android:f201064e1dc07ad6dcf960",
+        "android_client_info": {
+          "package_name": "com.bahriaapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "784320930337-0j5ql8h9ok7mmprglbsq6ilao1rnq3i6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bahriaapp",
+            "certificate_hash": "3fe0b509bf0deddad9eee2113c1a556c85b975eb"
+          }
+        },
+        {
+          "client_id": "784320930337-kn36pme1brckou2puger3epe05uo01bu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bahriaapp",
+            "certificate_hash": "3ad0b3c9de241a1a533acdf0a239224fe2f285d3"
+          }
+        },
+        {
+          "client_id": "784320930337-le2he669mqathotvdpc9nru5fnn6etsg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bahriaapp",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "784320930337-3mhrvbodfnk2jd15csj7qol8cbruijab.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASaLRil2l1YYmTPTlKyIKFmzervoSukpQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "784320930337-3mhrvbodfnk2jd15csj7qol8cbruijab.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:784320930337:android:de1259e82a06adc9dcf960",
         "android_client_info": {
           "package_name": "com.mybahriaapp"
