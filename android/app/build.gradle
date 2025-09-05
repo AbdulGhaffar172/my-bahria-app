@@ -79,8 +79,8 @@ android {
         applicationId "com.bahriaapp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 18
-        versionName "2.8" 
+        versionCode 19
+        versionName "2.9" 
     }   
     signingConfigs {
         debug {
